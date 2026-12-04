@@ -1,0 +1,32 @@
+{
+  "categorias": [
+    { "id": "cat-1", "nome": "Escola", "icone": "school" },
+    { "id": "cat-2", "nome": "Trabalho", "icone": "briefcase" },
+    { "id": "cat-3", "nome": "Pessoal", "icone": "home" }
+  ],
+  "projetos": [
+    { "id": "proj-1", "nome": "PMeU - Ionic App", "categoriaId": "cat-1" },
+    { "id": "proj-2", "nome": "Estudo de Exames", "categoriaId": "cat-1" },
+    { "id": "proj-3", "nome": "Remodelação Quarto", "categoriaId": "cat-3" }
+  ],
+  "tarefas": [
+    {
+      "id": "task-1",
+      "titulo": "Entrega Trabalho Prático PMeU",
+      "descricao": "Desenvolvimento de app de Gestão de Tarefas em Ionic + Angular com armazenamento e calendário.",
+      "dataLimite": "2027-01-14T23:59:00",
+      "projetoId": "proj-1",
+      "concluida": false,
+      "prioridade": "Alta"
+    },
+    {
+      "id": "task-2",
+      "titulo": "Configurar Ionic Storage",
+      "descricao": "Persistir categorias, projetos e tarefas localmente.",
+      "dataLimite": "2026-12-01T18:00:00",
+      "projetoId": "proj-1",
+      "concluida": false,
+      "prioridade": "Alta"
+    }
+  ]
+}
