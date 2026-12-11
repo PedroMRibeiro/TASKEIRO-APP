@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { Taskeiro } from './taskeiro';
+import { TaskeiroService } from './taskeiro';
 
 describe('Taskeiro', () => {
-  let service: Taskeiro;
+  let service: TaskeiroService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Taskeiro);
+    service = TestBed.inject(TaskeiroService);
   });
 
   it('should be created', () => {

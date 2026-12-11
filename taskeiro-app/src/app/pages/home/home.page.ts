@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { TaskeiroService } from '../../services/taskeiro';
 
 @Component({
   selector: 'app-home',
@@ -7,7 +8,7 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class HomePage {
+  private readonly taskeiro = inject(TaskeiroService);
 
-  constructor() {}
-
+  readonly dados$ = this.taskeiro.dados$;
 }
