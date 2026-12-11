@@ -34,4 +34,16 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Estilo comum a todos os cabeçalhos */
+ion-header ion-toolbar {
+  --border-color: var(--app-border-color);
+}
+
+ion-header ion-title {
+  font-weight: 700;
+}
+
+ion-tab-bar {
+  --border: 1px solid var(--app-border-color);
+}
