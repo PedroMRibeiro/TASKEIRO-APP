@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/projetos" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ id() ? 'Editar Projeto' : 'Novo Projeto' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <ion-input label="Nome" labelPlacement="stacked" fill="outline" formControlName="nome"></ion-input>
+    <ion-select class="ion-margin-vertical" label="Categoria" labelPlacement="stacked" fill="outline"
+      formControlName="categoriaId">
+      <ion-select-option *ngFor="let c of dados().categorias" [value]="c.id">{{ c.nome }}</ion-select-option>
+    </ion-select>
+    <ion-button expand="block" type="submit" [disabled]="form.invalid">Guardar projeto</ion-button>
+  </form>
+  <ion-button *ngIf="id()" expand="block" fill="clear" color="danger" (click)="confirmarEliminar()">
+    Eliminar projeto
+  </ion-button>
+</ion-content>

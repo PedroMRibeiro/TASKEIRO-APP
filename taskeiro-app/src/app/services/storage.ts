@@ -1,12 +1,10 @@
 import { Service, inject } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
 
-/** Isola o acesso ao Ionic Storage do resto da aplicação */
 @Service()
 export class StorageService {
   private readonly storage = inject(Storage);
 
-  // A base de dados só é criada uma vez; todas as operações esperam por ela
   private readonly baseDados = this.storage.create();
 
   async ler<T>(chave: string): Promise<T | null> {

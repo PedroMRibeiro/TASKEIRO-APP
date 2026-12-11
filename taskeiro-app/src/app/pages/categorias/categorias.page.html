@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/projetos" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Categorias</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <ion-input label="Nome" labelPlacement="stacked" fill="outline" formControlName="nome"></ion-input>
+    <ion-select label="Ícone" formControlName="icone">
+      <ion-select-option *ngFor="let i of icones" [value]="i.valor">{{ i.nome }}</ion-select-option>
+    </ion-select>
+    <ion-select label="Cor" formControlName="cor">
+      <ion-select-option *ngFor="let c of cores" [value]="c.valor">{{ c.nome }}</ion-select-option>
+    </ion-select>
+    <ion-button expand="block" type="submit" [disabled]="form.invalid">
+      {{ id() ? 'Guardar categoria' : 'Adicionar categoria' }}
+    </ion-button>
+    <ion-button *ngIf="id()" expand="block" fill="clear" (click)="limpar()">Cancelar edição</ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let c of dados().categorias">
+      <ion-icon slot="start" [name]="c.icone" [style.color]="c.cor"></ion-icon>
+      <ion-label>{{ c.nome }}</ion-label>
+      <ion-button slot="end" fill="clear" aria-label="Editar" (click)="editar(c)">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button slot="end" fill="clear" color="danger" aria-label="Eliminar" (click)="eliminar(c.id)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

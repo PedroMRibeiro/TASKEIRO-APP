@@ -5,7 +5,6 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <!-- Lista provisória para testar os dados; o dashboard substitui-a no passo 5 -->
   <ion-list *ngIf="dados$ | async as dados">
     <ion-item *ngFor="let tarefa of dados.tarefas">
       <ion-label>{{ tarefa.titulo }}</ion-label>

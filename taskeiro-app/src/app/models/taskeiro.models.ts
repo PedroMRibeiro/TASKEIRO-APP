@@ -1,8 +1,8 @@
 export interface Categoria {
   id: string;
   nome: string;
-  icone: string; // nome de um ionicon
-  cor: string;   // cor hexadecimal usada nas etiquetas
+  icone: string;
+  cor: string;
 }
 
 export interface Projeto {
@@ -17,18 +17,16 @@ export interface Tarefa {
   id: string;
   titulo: string;
   descricao: string;
-  dataLimite: string; // formato ISO, ex: 2027-01-14T23:59:00
+  dataLimite: string;
   projetoId: string;
   concluida: boolean;
   prioridade: Prioridade;
-  ordem: number;      // posição dentro do projeto
+  ordem: number;
   imagem?: string;
 }
 
-/** Dados que uma tarefa nova precisa; o id e a ordem são gerados pelo service */
 export type NovaTarefa = Omit<Tarefa, 'id' | 'ordem'>;
 
-/** Conjunto de todos os dados da aplicação */
 export interface DadosTaskeiro {
   categorias: Categoria[];
   projetos: Projeto[];

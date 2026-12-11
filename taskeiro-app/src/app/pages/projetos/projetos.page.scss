@@ -1,0 +1,21 @@
+.filtros {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 8px;
+
+  ion-chip {
+    flex-shrink: 0;
+  }
+
+  ion-chip.ion-color {
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+  }
+}
+
+.progresso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}

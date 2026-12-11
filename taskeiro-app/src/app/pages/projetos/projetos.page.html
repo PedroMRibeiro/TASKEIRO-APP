@@ -1,8 +1,44 @@
 <ion-header>
   <ion-toolbar>
     <ion-title>Os Meus Projetos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/tabs/categorias" aria-label="Gerir categorias">
+        <ion-icon slot="icon-only" name="pricetags-outline"></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/tabs/projeto-form" fill="solid" color="primary" aria-label="Novo projeto">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content>
+  <ion-searchbar placeholder="Pesquisar" (ionInput)="pesquisa.set($event.detail.value || '')"></ion-searchbar>
+
+  <div class="filtros">
+    <ion-chip [color]="categoriaId() === 'todos' ? 'primary' : undefined" [outline]="categoriaId() !== 'todos'"
+      (click)="categoriaId.set('todos')">Todos</ion-chip>
+    <ion-chip *ngFor="let c of dados().categorias" [color]="categoriaId() === c.id ? 'primary' : undefined"
+      [outline]="categoriaId() !== c.id" (click)="categoriaId.set(c.id)">
+      <ion-icon [name]="c.icone"></ion-icon>
+      <ion-label>{{ c.nome }}</ion-label>
+    </ion-chip>
+  </div>
+
+  <ion-card *ngFor="let p of projetos()" button [routerLink]="['/tabs/projeto-form', p.id]">
+    <ion-card-header>
+      <ion-card-title>{{ p.nome }}</ion-card-title>
+      <ion-card-subtitle>Categoria: {{ p.categoria?.nome }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="progresso">
+        <ion-progress-bar color="secondary" [value]="p.progresso"></ion-progress-bar>
+        <span>{{ p.progresso | percent }}</span>
+      </div>
+      <span>{{ p.total }} {{ p.total === 1 ? 'tarefa' : 'tarefas' }}</span>
+      <span *ngIf="p.prazo"> · {{ p.prazo | date: 'd MMM y' }}</span>
+    </ion-card-content>
+  </ion-card>
+
+  <p class="ion-text-center" *ngIf="!projetos().length">Não há projetos aqui. Toca em + para criar um.</p>
 </ion-content>

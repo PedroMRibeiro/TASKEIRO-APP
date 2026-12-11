@@ -2,13 +2,12 @@ import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
 
-import { DadosTaskeiro, NovaTarefa, Tarefa } from '../models/taskeiro.models';
+import { Categoria, DadosTaskeiro, NovaTarefa, Projeto, Tarefa } from '../models/taskeiro.models';
 import { StorageService } from './storage';
 
 const CHAVE = 'taskeiro';
 const FICHEIRO_INICIAL = 'assets/data/dados-iniciais.json';
 
-/** Lógica de dados da aplicação */
 @Service()
 export class TaskeiroService {
   private readonly storage = inject(StorageService);
@@ -16,15 +15,53 @@ export class TaskeiroService {
 
   private readonly estado = new BehaviorSubject<DadosTaskeiro>({ categorias: [], projetos: [], tarefas: [] });
 
-  /** As páginas subscrevem este observable e atualizam-se sozinhas */
   readonly dados$ = this.estado.asObservable();
 
   private readonly carregamento = this.carregar();
 
-  /** Devolve uma tarefa pelo id, já depois de os dados estarem carregados */
   async obterTarefa(id: string): Promise<Tarefa | undefined> {
     await this.carregamento;
     return this.estado.value.tarefas.find(t => t.id === id);
+  }
+
+  async obterProjeto(id: string): Promise<Projeto | undefined> {
+    await this.carregamento;
+    return this.estado.value.projetos.find(p => p.id === id);
+  }
+
+  async guardarProjeto(projeto: Omit<Projeto, 'id'>, id?: string): Promise<void> {
+    await this.alterar(dados => ({
+      ...dados,
+      projetos: id
+        ? dados.projetos.map(p => p.id === id ? { ...projeto, id } : p)
+        : [...dados.projetos, { ...projeto, id: this.gerarId() }]
+    }));
+  }
+
+  async eliminarProjeto(id: string): Promise<void> {
+    await this.alterar(dados => ({
+      ...dados,
+      projetos: dados.projetos.filter(p => p.id !== id),
+      tarefas: dados.tarefas.filter(t => t.projetoId !== id)
+    }));
+  }
+
+  async guardarCategoria(categoria: Omit<Categoria, 'id'>, id?: string): Promise<void> {
+    await this.alterar(dados => ({
+      ...dados,
+      categorias: id
+        ? dados.categorias.map(c => c.id === id ? { ...categoria, id } : c)
+        : [...dados.categorias, { ...categoria, id: this.gerarId() }]
+    }));
+  }
+
+  async eliminarCategoria(id: string): Promise<boolean> {
+    await this.carregamento;
+    if (this.estado.value.projetos.some(p => p.categoriaId === id)) {
+      return false;
+    }
+    await this.alterar(dados => ({ ...dados, categorias: dados.categorias.filter(c => c.id !== id) }));
+    return true;
   }
 
   async adicionarTarefa(nova: NovaTarefa): Promise<void> {
@@ -47,24 +84,20 @@ export class TaskeiroService {
       tarefas.map(t => t.id === id ? { ...t, concluida: !t.concluida } : t));
   }
 
-  /** Move a tarefa para o fim de outro projeto */
   async moverTarefa(id: string, projetoId: string): Promise<void> {
     await this.alterarTarefas(tarefas => tarefas.map(t =>
       t.id === id ? { ...t, projetoId, ordem: this.proximaOrdem(tarefas, projetoId) } : t));
   }
 
-  /** Recebe os ids pela nova ordem e atualiza o campo "ordem" */
   async reordenarTarefas(ids: string[]): Promise<void> {
     await this.alterarTarefas(tarefas => tarefas.map(t =>
       ids.includes(t.id) ? { ...t, ordem: ids.indexOf(t.id) } : t));
   }
 
-  /** Uma tarefa está em atraso se não foi concluída e a data limite já passou */
   estaEmAtraso(tarefa: Tarefa): boolean {
     return !tarefa.concluida && new Date(tarefa.dataLimite) < new Date();
   }
 
-  /** Lê os dados guardados; na primeira utilização usa o ficheiro JSON */
   private async carregar(): Promise<void> {
     let dados = await this.storage.ler<DadosTaskeiro>(CHAVE);
     if (!dados) {
@@ -74,10 +107,13 @@ export class TaskeiroService {
     this.estado.next(dados);
   }
 
-  /** Ponto único de escrita: aplica a alteração, guarda e avisa as páginas */
   private async alterarTarefas(alteracao: (tarefas: Tarefa[]) => Tarefa[]): Promise<void> {
+    await this.alterar(dados => ({ ...dados, tarefas: alteracao(dados.tarefas) }));
+  }
+
+  private async alterar(alteracao: (dados: DadosTaskeiro) => DadosTaskeiro): Promise<void> {
     await this.carregamento;
-    const dados = { ...this.estado.value, tarefas: alteracao(this.estado.value.tarefas) };
+    const dados = alteracao(this.estado.value);
     this.estado.next(dados);
     await this.storage.guardar(CHAVE, dados);
   }

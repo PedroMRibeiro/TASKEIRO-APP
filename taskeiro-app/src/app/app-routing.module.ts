@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
-// Toda a app vive dentro das tabs; as rotas das páginas estão em tabs-routing.module.ts
 const routes: Routes = [
   {
     path: '',

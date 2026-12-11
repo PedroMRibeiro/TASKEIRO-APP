@@ -3,7 +3,6 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { TabsPage } from './tabs.page';
 
-// As páginas são filhas das tabs, para a barra inferior ficar sempre visível
 const routes: Routes = [
   {
     path: 'tabs',
@@ -28,6 +27,14 @@ const routes: Routes = [
       {
         path: 'tarefa-form',
         loadChildren: () => import('../tarefa-form/tarefa-form.module').then(m => m.TarefaFormPageModule)
+      },
+      {
+        path: 'projeto-form',
+        loadChildren: () => import('../projeto-form/projeto-form.module').then(m => m.ProjetoFormPageModule)
+      },
+      {
+        path: 'categorias',
+        loadChildren: () => import('../categorias/categorias.module').then(m => m.CategoriasPageModule)
       },
       { path: '', redirectTo: 'home', pathMatch: 'full' }
     ]
