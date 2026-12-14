@@ -41,3 +41,18 @@ ion-header ion-title {
 ion-tab-bar {
   --border: 1px solid var(--app-border-color);
 }
+
+.filtros {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 8px;
+
+  ion-chip {
+    flex-shrink: 0;
+  }
+
+  ion-chip.ion-color {
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+  }
+}

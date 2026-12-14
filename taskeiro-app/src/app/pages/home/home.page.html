@@ -1,13 +1,73 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>TASKEIRO</ion-title>
+    <ion-title>
+      <span class="logo"><ion-icon name="checkbox"></ion-icon></span>
+      TASKEIRO
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-list *ngIf="dados$ | async as dados">
-    <ion-item *ngFor="let tarefa of dados.tarefas">
-      <ion-label>{{ tarefa.titulo }}</ion-label>
+  <h1>Olá, Utilizador! 👋</h1>
+  <p class="data">{{ agora() | date: "EEEE, d 'de' MMMM" }}</p>
+
+  <div class="resumo">
+    <button class="cartao atraso" (click)="vista.set('atraso')">
+      <ion-icon name="alert-circle"></ion-icon>
+      <span>Tarefas em Atraso</span>
+      <strong>{{ atrasadas().length }}</strong>
+    </button>
+    <div class="cartao">
+      <ion-icon name="checkmark-circle" color="success"></ion-icon>
+      <span>Concluídas</span>
+      <strong>{{ concluidas() }}/{{ total() }}</strong>
+    </div>
+    <div class="cartao">
+      <ion-icon name="folder" color="warning"></ion-icon>
+      <span>Projetos Ativos</span>
+      <strong>{{ projetosAtivos() }}</strong>
+    </div>
+  </div>
+
+  <h2>Projeto Categories</h2>
+  <div class="filtros">
+    <ion-chip [color]="categoriaId() === 'todos' ? 'primary' : undefined" [outline]="categoriaId() !== 'todos'"
+      (click)="categoriaId.set('todos')">Todos</ion-chip>
+    <ion-chip *ngFor="let c of categorias()" [color]="categoriaId() === c.id ? 'primary' : undefined"
+      [outline]="categoriaId() !== c.id" (click)="categoriaId.set(c.id)">
+      <ion-icon [name]="c.icone"></ion-icon>
+      <ion-label>{{ c.nome }}</ion-label>
+    </ion-chip>
+  </div>
+
+  <h2>{{ vista() === 'hoje' ? 'Tarefas de Hoje' : 'Tarefas em Atraso' }}</h2>
+  <ion-card *ngFor="let t of lista()">
+    <ion-item lines="none">
+      <ion-checkbox slot="start" [checked]="t.concluida" (ionChange)="alternar(t.id)"
+        [attr.aria-label]="'Concluir ' + t.titulo"></ion-checkbox>
+      <ion-label [routerLink]="['/tabs/tarefa-form', t.id]">
+        <h3>{{ t.titulo }}</h3>
+        <div class="etiquetas">
+          <span class="etiqueta" [style.background]="t.categoria?.cor + '33'">{{ t.categoria?.nome }}</span>
+          <span [class.vermelho]="t.emAtraso">
+            <ion-icon name="time-outline"></ion-icon>
+            {{ t.dataLimite | date: (vista() === 'hoje' ? 'HH:mm' : 'd MMM, HH:mm') }}
+          </span>
+          <span class="etiqueta" [attr.data-prioridade]="t.prioridade">{{ t.prioridade }}</span>
+        </div>
+      </ion-label>
+      <ion-icon slot="end" name="chevron-forward" color="medium"></ion-icon>
     </ion-item>
-  </ion-list>
+  </ion-card>
+  <p class="ion-text-center" *ngIf="!lista().length">
+    {{ vista() === 'hoje' ? 'Sem tarefas para hoje.' : 'Sem tarefas em atraso.' }}
+  </p>
+
+  <button class="aviso" *ngIf="vista() === 'hoje' && atrasadas().length" (click)="vista.set('atraso')">
+    <ion-icon name="warning"></ion-icon>
+    <span><strong>{{ atrasadas().length }} Tarefas em atraso!</strong><br>Toque para ver</span>
+  </button>
+  <ion-button *ngIf="vista() === 'atraso'" expand="block" fill="outline" (click)="vista.set('hoje')">
+    Voltar às tarefas de hoje
+  </ion-button>
 </ion-content>
