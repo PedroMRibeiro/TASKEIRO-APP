@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-title>
-      <span class="logo"><ion-icon name="checkbox"></ion-icon></span>
+      <img class="logo" src="assets/logo.png" alt="Logótipo Taskeiro">
       TASKEIRO
     </ion-title>
   </ion-toolbar>
@@ -45,7 +45,7 @@
     <ion-item lines="none">
       <ion-checkbox slot="start" [checked]="t.concluida" (ionChange)="alternar(t.id)"
         [attr.aria-label]="'Concluir ' + t.titulo"></ion-checkbox>
-      <ion-label [routerLink]="['/tabs/tarefa-form', t.id]">
+      <ion-label [routerLink]="['/tabs/tarefa-form', t.id]" [queryParams]="{ voltar: '/tabs/home' }">
         <h3>{{ t.titulo }}</h3>
         <div class="etiquetas">
           <span class="etiqueta" [style.background]="t.categoria?.cor + '33'">{{ t.categoria?.nome }}</span>

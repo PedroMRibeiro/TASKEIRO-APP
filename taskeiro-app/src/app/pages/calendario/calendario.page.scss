@@ -1,0 +1,74 @@
+.mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  h2::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.grelha {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+  text-align: center;
+}
+
+.semana {
+  padding: 8px 0;
+  color: var(--ion-color-medium);
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  background: transparent;
+}
+
+.dia.hoje {
+  outline: 2px solid var(--ion-color-primary);
+}
+
+.dia.ativo {
+  color: #fff;
+  background: var(--ion-color-primary);
+}
+
+.pontos {
+  display: flex;
+  gap: 3px;
+  height: 7px;
+}
+
+.pontos i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.detalhe {
+  margin-top: 16px;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.limite {
+  color: var(--ion-color-danger);
+  font-weight: 700;
+}

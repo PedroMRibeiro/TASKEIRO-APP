@@ -9,12 +9,9 @@ h2 {
 }
 
 .logo {
-  display: inline-flex;
-  padding: 4px;
+  height: 36px;
   margin-right: 6px;
-  border-radius: 8px;
-  color: #fff;
-  background: var(--ion-color-primary);
+  vertical-align: middle;
 }
 
 .data {

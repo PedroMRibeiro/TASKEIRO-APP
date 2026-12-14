@@ -5,4 +5,58 @@
 </ion-header>
 
 <ion-content class="ion-padding">
+  <div class="mes">
+    <ion-button fill="clear" aria-label="Mês anterior" (click)="mudarMes(-1)">
+      <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+    </ion-button>
+    <h2>{{ mes() | date: 'MMMM y' }}</h2>
+    <ion-button fill="clear" aria-label="Mês seguinte" (click)="mudarMes(1)">
+      <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div class="grelha">
+    <span class="semana" *ngFor="let s of diasSemana">{{ s }}</span>
+    <ng-container *ngFor="let c of celulas()">
+      <span *ngIf="!c"></span>
+      <button *ngIf="c" class="dia" [class.hoje]="c.chave === hoje()" [class.ativo]="c.chave === selecionado()"
+        (click)="selecionado.set(c.chave)">
+        {{ c.dia }}
+        <span class="pontos">
+          <i *ngFor="let cor of c.cores" [style.background]="cor"></i>
+        </span>
+      </button>
+    </ng-container>
+  </div>
+
+  <section class="detalhe" *ngIf="selecionado()">
+    <div class="topo">
+      <strong>{{ selecionado() | date: "d 'de' MMMM" }}</strong>
+      <ion-button fill="clear" size="small" aria-label="Fechar" (click)="selecionado.set(undefined)">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </div>
+    <p *ngIf="!tarefasDoDia().length">Sem tarefas neste dia.</p>
+    <ion-card *ngFor="let t of tarefasDoDia()">
+      <ion-card-header>
+        <ion-card-subtitle class="limite">Data Limite: {{ t.dataLimite | date: 'dd/MM/yyyy' }}</ion-card-subtitle>
+        <ion-card-title>{{ t.titulo }}</ion-card-title>
+        <ion-card-subtitle>Categoria: {{ t.categoria?.nome }} · Projeto: {{ t.projeto?.nome }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ t.descricao }}</p>
+        <div class="etiquetas">
+          <ion-chip>
+            <ion-icon name="calendar-outline"></ion-icon>
+            <ion-label>{{ t.dataLimite | date: 'd MMM y, HH:mm' }}</ion-label>
+          </ion-chip>
+          <ion-chip [color]="t.prioridade === 'Alta' ? 'danger' : t.prioridade === 'Média' ? 'warning' : 'success'">
+            <ion-label>Prioridade {{ t.prioridade }}</ion-label>
+          </ion-chip>
+        </div>
+        <ion-button expand="block" color="secondary" [routerLink]="['/tabs/tarefa-form', t.id]"
+          [queryParams]="{ voltar: '/tabs/calendario' }">Editar Tarefa</ion-button>
+      </ion-card-content>
+    </ion-card>
+  </section>
 </ion-content>

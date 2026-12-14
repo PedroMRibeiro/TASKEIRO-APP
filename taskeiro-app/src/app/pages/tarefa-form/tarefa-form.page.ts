@@ -73,7 +73,7 @@ export class TarefaFormPage {
     } else {
       await this.taskeiro.adicionarTarefa({ ...valores, concluida: false });
     }
-    await this.router.navigate(['/tabs/projeto', valores.projetoId]);
+    await this.sair(valores.projetoId);
   }
 
   async confirmarEliminar() {
@@ -90,6 +90,11 @@ export class TarefaFormPage {
   private async eliminar() {
     const tarefa = this.original()!;
     await this.taskeiro.eliminarTarefa(tarefa.id);
-    await this.router.navigate(['/tabs/projeto', tarefa.projetoId]);
+    await this.sair(tarefa.projetoId);
+  }
+
+  private async sair(projetoId: string) {
+    const destino = this.route.snapshot.queryParamMap.get('voltar');
+    await (destino ? this.router.navigateByUrl(destino) : this.router.navigate(['/tabs/projeto', projetoId]));
   }
 }
