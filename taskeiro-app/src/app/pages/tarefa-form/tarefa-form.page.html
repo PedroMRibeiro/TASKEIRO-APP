@@ -3,9 +3,35 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/home" text=""></ion-back-button>
     </ion-buttons>
-    <ion-title>Nova Tarefa</ion-title>
+    <ion-title>{{ original() ? 'Editar Tarefa' : 'Nova Tarefa' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <ion-input label="Título" labelPlacement="stacked" fill="outline" formControlName="titulo"></ion-input>
+    <ion-textarea label="Descrição" labelPlacement="stacked" fill="outline" [autoGrow]="true"
+      formControlName="descricao"></ion-textarea>
+    <ion-select label="Projeto" labelPlacement="stacked" fill="outline" formControlName="projetoId">
+      <ion-select-option *ngFor="let p of dados().projetos" [value]="p.id">{{ p.nome }}</ion-select-option>
+    </ion-select>
+    <ion-input type="datetime-local" label="Data limite" labelPlacement="stacked" fill="outline"
+      formControlName="dataLimite"></ion-input>
+    <ion-select label="Prioridade" labelPlacement="stacked" fill="outline" formControlName="prioridade">
+      <ion-select-option *ngFor="let p of prioridades" [value]="p">{{ p }}</ion-select-option>
+    </ion-select>
+
+    <img *ngIf="imagem()" [src]="imagem()" alt="Imagem anexa à tarefa">
+    <input #ficheiro type="file" accept="image/*" hidden (change)="escolherImagem($event)">
+    <ion-button expand="block" fill="outline" (click)="ficheiro.click()">
+      <ion-icon slot="start" name="image-outline"></ion-icon>
+      {{ imagem() ? 'Trocar imagem' : 'Selecionar imagem' }}
+    </ion-button>
+    <ion-button *ngIf="imagem()" expand="block" fill="clear" (click)="imagem.set(undefined)">Remover imagem</ion-button>
+
+    <ion-button expand="block" type="submit" [disabled]="form.invalid">Guardar tarefa</ion-button>
+  </form>
+  <ion-button *ngIf="original()" expand="block" fill="clear" color="danger" (click)="confirmarEliminar()">
+    Eliminar tarefa
+  </ion-button>
 </ion-content>

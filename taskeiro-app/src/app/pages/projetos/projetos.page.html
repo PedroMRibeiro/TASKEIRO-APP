@@ -25,7 +25,7 @@
     </ion-chip>
   </div>
 
-  <ion-card *ngFor="let p of projetos()" button [routerLink]="['/tabs/projeto-form', p.id]">
+  <ion-card *ngFor="let p of projetos()" button [routerLink]="['/tabs/projeto', p.id]">
     <ion-card-header>
       <ion-card-title>{{ p.nome }}</ion-card-title>
       <ion-card-subtitle>Categoria: {{ p.categoria?.nome }}</ion-card-subtitle>

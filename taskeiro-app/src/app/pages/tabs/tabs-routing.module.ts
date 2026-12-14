@@ -36,6 +36,10 @@ const routes: Routes = [
         path: 'categorias',
         loadChildren: () => import('../categorias/categorias.module').then(m => m.CategoriasPageModule)
       },
+      {
+        path: 'projeto',
+        loadChildren: () => import('../projeto-detalhe/projeto-detalhe.module').then(m => m.ProjetoDetalhePageModule)
+      },
       { path: '', redirectTo: 'home', pathMatch: 'full' }
     ]
   },

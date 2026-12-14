@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/projetos" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ projeto()?.nome }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/tabs/projeto-form', id()]" aria-label="Editar projeto">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/tabs/tarefa-form" [queryParams]="{ projetoId: id() }" aria-label="Nova tarefa">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-reorder-group [disabled]="false" (ionReorderEnd)="reordenar($event)">
+      <ion-item *ngFor="let t of tarefas()">
+        <ion-checkbox slot="start" [checked]="t.concluida" (ionChange)="alternar(t.id)"
+          [attr.aria-label]="'Concluir ' + t.titulo"></ion-checkbox>
+        <ion-label [routerLink]="['/tabs/tarefa-form', t.id]" [class.concluida]="t.concluida">
+          <h2>{{ t.titulo }}</h2>
+          <ion-note [color]="emAtraso(t) ? 'danger' : 'medium'">
+            {{ t.dataLimite | date: 'd MMM y, HH:mm' }} · {{ t.prioridade }}
+            <span *ngIf="emAtraso(t)"> · Em atraso</span>
+          </ion-note>
+        </ion-label>
+        <ion-reorder slot="end"></ion-reorder>
+      </ion-item>
+    </ion-reorder-group>
+  </ion-list>
+
+  <p class="ion-text-center" *ngIf="!tarefas().length">Este projeto ainda não tem tarefas.</p>
+</ion-content>
