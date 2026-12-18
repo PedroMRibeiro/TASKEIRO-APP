@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { DispositivoService } from './services/dispositivo';
+import { NotificacoesService } from './services/notificacoes';
 
 @Component({
   selector: 'app-root',
@@ -6,6 +8,12 @@ import { Component } from '@angular/core';
   styleUrls: ['app.component.scss'],
   standalone: false,
 })
-export class AppComponent {
-  constructor() {}
+export class AppComponent implements OnInit {
+  private readonly dispositivo = inject(DispositivoService);
+  private readonly notificacoes = inject(NotificacoesService);
+
+  async ngOnInit() {
+    await this.dispositivo.bloquearVertical();
+    await this.notificacoes.iniciar();
+  }
 }
